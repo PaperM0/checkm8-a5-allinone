@@ -114,8 +114,7 @@ void setup() {
   Serial.begin(115200);
   Serial.println("checkm8 started");
   Serial.println("A5 all-in-one 8940/8942/8945 auto-detect, auto-reset, fail-stop");
-  Serial.println("By PaperMo (Github@PaperM0)");
-  Serial.println("Based on LukeZGD/checkm8-a5 (MIT)");
+  Serial.println("By PaperMo (Github@PaperM0) | base: LukeZGD/checkm8-a5 (MIT)");
   if(Usb.Init() == -1)
     Serial.println("usb init error");
   delay(200);
