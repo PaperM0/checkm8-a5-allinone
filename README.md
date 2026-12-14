@@ -13,6 +13,18 @@ a1exdandy & nyan_satan.
 
 ---
 
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `src/checkm8-a5.ino` | firmware (all-in-one, auto-detect, fail-stop, auto-reset, wait-for-DFU, watchdog fix) |
+| `src/constants3.h` | the three payloads plus their paddings, and the shared `overwrite` |
+| `firmware/checkm8-a5-all-A5-uno.hex` | prebuilt Arduino Uno image |
+| `patches/usb_host_library.patch` | patch that must be applied to USB Host Shield Library 2.0 |
+| `platformio.ini` | PlatformIO build configuration (env `uno`) |
+| `LICENSE` | MIT licence, original copyright (a1exdandy & nyan_satan) |
+| `UPSTREAM-README.md` | copy of the upstream LukeZGD/checkm8-a5 README |
+
 ## Supported SoCs
 
 | CPID | SoC | Devices (model -> identifier) |
@@ -52,7 +64,8 @@ per SoC**.
    firmware does not reset the bus: it polls the descriptor and prints
    `waiting for DFU (vid=0x.... pid=0x....)...` until the device re-enumerates
    as DFU (`0x05AC:0x1227`).
-6. **ASCII-only source** - all banners and parentheses are plain ASCII.
+6. **ASCII-only source, strings in flash** - all banners and parentheses are
+   plain ASCII; serial strings use `F()` so RAM use is 364 bytes instead of 1526.
 
 ## Hardware
 
@@ -111,7 +124,7 @@ pio run -e uno -t upload
 ```
 
 A prebuilt hex is in `firmware/checkm8-a5-all-A5-uno.hex`
-(`10776` bytes of flash, `1526` bytes RAM).
+(`10888` bytes of flash, `364` bytes RAM).
 
 ## Usage
 
