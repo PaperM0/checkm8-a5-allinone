@@ -1,4 +1,4 @@
-﻿# checkm8-a5 all-in-one (Arduino Uno + USB Host Shield)
+# checkm8-a5 all-in-one (Arduino Uno + USB Host Shield)
 
 **One firmware for all three A5 SoCs.** It reads the target's CPID from the
 DFU serial string, picks the matching payload/padding, and pwns the device into
@@ -15,38 +15,47 @@ a1exdandy & nyan_satan.
 
 ## Supported SoCs
 
-| CPID | Devices |
-|---|---|
-| `0x8940` | iPhone 4S, iPad 2 (iPad2,1 / 2,2 / 2,3) |
-| `0x8942` | Apple TV 3,1, iPad 2,4 (Rev A), iPad mini 1, iPod touch 5 |
-| `0x8945` | iPad 3 (iPad3,1 / 3,2 / 3,3) |
+| CPID | SoC | Devices (model → identifier) |
+|---|---|---|
+| `0x8940` | A5 (45 nm) | iPhone 4S (`iPhone4,1`); iPad 2 (`iPad2,1` Wi-Fi, `iPad2,2` GSM, `iPad2,3` CDMA) |
+| `0x8942` | A5R2 (32 nm) | iPad 2 Rev A (`iPad2,4`); iPad mini 1 (`iPad2,5` Wi-Fi, `iPad2,6` GSM, `iPad2,7` CDMA); iPod touch 5 (`iPod5,1`); Apple TV 3,1 (`AppleTV3,1`) |
+| `0x8945` | A5X | iPad 3 (`iPad3,1` Wi-Fi, `iPad3,2` GSM, `iPad3,3` CDMA) |
 
 The CPID is read at runtime from the DFU serial string
 (`CPID:8940 CPRV:21 ...`), so there is **no need to build a separate firmware
 per SoC**.
 
-**Not supported:** Apple TV 3,2 (`S5L8947`) 鈥?the firmware prints
+**Not supported:** Apple TV 3,2 (`AppleTV3,2`, `S5L8947`) — the firmware prints
 `Unsupported CPID - aborting` and stops.
+
+### Verified status
+
+| SoC | All-in-one firmware |
+|---|---|
+| `0x8940` | ✅ verified (iPhone 4S) |
+| `0x8945` | ✅ verified (iPad 3) |
+| `0x8942` | ⚠️ not yet verified with the all-in-one build |
 
 ## What this adds over upstream
 
-1. **All-in-one, CPID auto-detect** 鈥?`constants3.h` carries all three payloads
+1. **All-in-one, CPID auto-detect** — `constants3.h` carries all three payloads
    (640 bytes each); the active one is selected from the serial string.
-2. **Fail-stop** 鈥?in `heap_feng_shui`, a data-phase `hrSTALL` (0x05), or 200
+2. **Fail-stop** — in `heap_feng_shui`, a data-phase `hrSTALL` (0x05), or 200
    consecutive requests without progress, aborts the run with
    `FAILED: ...` instead of looping forever and flooding the serial port.
-3. **Auto-reset for the next device** 鈥?after `Done!` (or `FAILED`), unplugging
+3. **Auto-reset for the next device** — after `Done!` (or `FAILED`), unplugging
    the device makes the board reset itself via the watchdog, ready for the next
-   device 鈥?no RESET button needed.
-4. **Re-arm only after the bus was seen empty** 鈥?a reset while the just-pwned
+   device — no RESET button needed.
+4. **Re-arm only after the bus was seen empty** — a reset while the just-pwned
    device is still plugged in will not re-run the exploit on it.
-5. **ASCII-only source** 鈥?all banners and parentheses are plain ASCII.
+5. **ASCII-only source** — all banners and parentheses are plain ASCII.
 
 ## Hardware
 
 - Arduino Uno (ATmega328P)
-- USB Host Shield 2.0 (MAX3421E) 鈥?the usual white/blue clone is fine
-- Connect the target device to the shield's USB-A port; that is all the wiring needed.
+- USB Host Shield 2.0 (MAX3421E) — the usual white/blue clone is fine
+- Connect the target device to the shield's USB-A port; that is all the wiring
+  needed.
 
 **Shield power jumpers (important):** many clones ship with the solder jumpers
 open. For an official Uno, bridge **all three**:
@@ -62,7 +71,8 @@ Manual.)
 
 ## Build
 
-PlatformIO (AVR core):
+PlatformIO (AVR core) is used. Put the patched library in `lib/USB_Host_Shield_2.0`
+(PlatformIO picks it up automatically):
 
 ```ini
 [env:uno]
@@ -70,7 +80,6 @@ platform = atmelavr
 board = uno
 framework = arduino
 lib_ldf_mode = deep+
-lib/                           ; patched USB Host Shield library
 build_flags = -Wl,--gc-sections
 ```
 
@@ -93,7 +102,7 @@ pio run -e uno -t upload
 ```
 
 A prebuilt hex is in `firmware/checkm8-a5-all-A5-uno.hex`
-(`10574` bytes of flash, `1396` bytes RAM).
+(`10564` bytes of flash, `1394` bytes RAM).
 
 ## Usage
 
@@ -105,8 +114,7 @@ A prebuilt hex is in `firmware/checkm8-a5-all-A5-uno.hex`
 ```
 checkm8 started
 A5 all-in-one 8940/8942/8945 auto-detect, auto-reset, fail-stop
-By PaperMo (Github@PaperM0)
-Based on LukeZGD/checkm8-a5 (MIT)
+By PaperMo (Github@PaperM0) | base: LukeZGD/checkm8-a5 (MIT)
 CPID detected: 0x8940
 SoC: A5 8940 (iPhone 4S / iPad 2)
 1. heap feng-shui
@@ -114,7 +122,7 @@ SoC: A5 8940 (iPhone 4S / iPad 2)
 Done! unplug the device - board will reset for the next one
 ```
 
-5. Unplug the device 鈥?it is now in **pwned DFU** (`PWND:[CHECKM8]` in the
+5. Unplug the device — it is now in **pwned DFU** (`PWND:[CHECKM8]` in the
    device ID when connected to a PC). The board resets itself for the next one.
 
 If the device stops answering:
@@ -133,4 +141,4 @@ Unplug it, put it into a clean DFU again, and retry.
 - "More stable" fork: [LukeZGD/checkm8-a5](https://github.com/LukeZGD/checkm8-a5)
 - All-in-one, auto-detect, fail-stop, auto-reset: **PaperMo (Github@PaperM0)**
 
-MIT License 鈥?see `LICENSE`.
+MIT License — see `LICENSE`.
