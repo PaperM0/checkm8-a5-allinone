@@ -24,6 +24,8 @@
 // again by mistake.
 bool armed = true;
 bool wait_reset = false;
+bool waiting_dfu = false;
+uint32_t last_desc_check = 0;
 
 // 13 is onboard LED, feel free to set this to another value if needed
 const uint8_t LED_PIN = 13;
@@ -138,6 +140,8 @@ void loop() {
   if(state == USB_DETACHED_SUBSTATE_WAIT_FOR_DEVICE || state == USB_STATE_DETACHED)
   {
     armed = true;
+    waiting_dfu = false;
+    is_apple_dfu = false;
     if(wait_reset)
     {
       Serial.println("Device removed - resetting board");
@@ -151,17 +155,28 @@ void loop() {
   {
     if(!is_apple_dfu)
     {
+      /* Keep the bus alone and poll the descriptor: a device may be attached
+         in normal/recovery mode and only enter DFU after a power cycle.
+         The old code reset the bus and slept 5 s here, which kept interrupting
+         DFU entry and produced no useful log. */
+      if(millis() - last_desc_check < 300) return;
+      last_desc_check = millis();
+
       Usb.getDevDescr(0, 0, 0x12, (uint8_t *) &desc_buf);
-      if(desc_buf.idVendor != 0x5ac || desc_buf.idProduct != 0x1227) 
+      if(desc_buf.idVendor != 0x5ac || desc_buf.idProduct != 0x1227)
       {
-        Usb.setUsbTaskState(USB_ATTACHED_SUBSTATE_RESET_DEVICE);
-        if(checkm8_state != CHECKM8_END)
+        if(!waiting_dfu)
         {
-            Serial.print("Non Apple DFU found (vendorId: "); Serial.print(desc_buf.idVendor); Serial.print(", productId: "); Serial.print(desc_buf.idProduct); Serial.println(")");
-            delay(5000);
+          waiting_dfu = true;
+          Serial.print("waiting for DFU (vid=0x");
+          Serial.print(desc_buf.idVendor, HEX);
+          Serial.print(" pid=0x");
+          Serial.print(desc_buf.idProduct, HEX);
+          Serial.println(")...");
         }
         return;
       }
+      waiting_dfu = false;
       is_apple_dfu = true;
       serial_idx = desc_buf.iSerialNumber;
     }
