@@ -1,0 +1,136 @@
+﻿# checkm8-a5 all-in-one (Arduino Uno + USB Host Shield)
+
+**One firmware for all three A5 SoCs.** It reads the target's CPID from the
+DFU serial string, picks the matching payload/padding, and pwns the device into
+pwned DFU. Also: auto reset after a run and fail-stop when the device stops
+answering.
+
+Modified from [LukeZGD/checkm8-a5](https://github.com/LukeZGD/checkm8-a5)
+("more stable" checkm8-a5 port), which is based on the A5 port by
+a1exdandy & nyan_satan.
+
+**By PaperMo (Github@PaperM0), 2026.**
+
+---
+
+## Supported SoCs
+
+| CPID | Devices |
+|---|---|
+| `0x8940` | iPhone 4S, iPad 2 (iPad2,1 / 2,2 / 2,3) |
+| `0x8942` | Apple TV 3,1, iPad 2,4 (Rev A), iPad mini 1, iPod touch 5 |
+| `0x8945` | iPad 3 (iPad3,1 / 3,2 / 3,3) |
+
+The CPID is read at runtime from the DFU serial string
+(`CPID:8940 CPRV:21 ...`), so there is **no need to build a separate firmware
+per SoC**.
+
+**Not supported:** Apple TV 3,2 (`S5L8947`) 鈥?the firmware prints
+`Unsupported CPID - aborting` and stops.
+
+## What this adds over upstream
+
+1. **All-in-one, CPID auto-detect** 鈥?`constants3.h` carries all three payloads
+   (640 bytes each); the active one is selected from the serial string.
+2. **Fail-stop** 鈥?in `heap_feng_shui`, a data-phase `hrSTALL` (0x05), or 200
+   consecutive requests without progress, aborts the run with
+   `FAILED: ...` instead of looping forever and flooding the serial port.
+3. **Auto-reset for the next device** 鈥?after `Done!` (or `FAILED`), unplugging
+   the device makes the board reset itself via the watchdog, ready for the next
+   device 鈥?no RESET button needed.
+4. **Re-arm only after the bus was seen empty** 鈥?a reset while the just-pwned
+   device is still plugged in will not re-run the exploit on it.
+5. **ASCII-only source** 鈥?all banners and parentheses are plain ASCII.
+
+## Hardware
+
+- Arduino Uno (ATmega328P)
+- USB Host Shield 2.0 (MAX3421E) 鈥?the usual white/blue clone is fine
+- Connect the target device to the shield's USB-A port; that is all the wiring needed.
+
+**Shield power jumpers (important):** many clones ship with the solder jumpers
+open. For an official Uno, bridge **all three**:
+
+| Jumper | Purpose |
+|---|---|
+| `3.3V` | powers the MAX3421E |
+| `5V` | powers the rest of the shield |
+| `VBUS PWR 5V` | powers the USB-A port |
+
+Use the **5V** side for VBUS, not 3.3V. (See the USB Host Shield Hardware
+Manual.)
+
+## Build
+
+PlatformIO (AVR core):
+
+```ini
+[env:uno]
+platform = atmelavr
+board = uno
+framework = arduino
+lib_ldf_mode = deep+
+lib/                           ; patched USB Host Shield library
+build_flags = -Wl,--gc-sections
+```
+
+The firmware needs **USB Host Shield Library 2.0** at commit
+`cd87628af4a693eeafe1bf04486cf86ba01d29b8` with
+`patches/usb_host_library.patch` applied (adds `ctrlReq_SETUP()`, disables
+`Configuring()`, sets `USB_XFER_TIMEOUT` to 12 ms).
+
+```sh
+git clone https://github.com/felis/USB_Host_Shield_2.0
+cd USB_Host_Shield_2.0
+git checkout cd87628af4a693eeafe1bf04486cf86ba01d29b8
+git apply ../patches/usb_host_library.patch
+```
+
+Then:
+
+```sh
+pio run -e uno -t upload
+```
+
+A prebuilt hex is in `firmware/checkm8-a5-all-A5-uno.hex`
+(`10574` bytes of flash, `1396` bytes RAM).
+
+## Usage
+
+1. Open the serial port at **115200**.
+2. Put the target into DFU mode.
+3. Plug it into the shield.
+4. Watch the log:
+
+```
+checkm8 started
+A5 all-in-one 8940/8942/8945 auto-detect, auto-reset, fail-stop
+By PaperMo (Github@PaperM0)
+Based on LukeZGD/checkm8-a5 (MIT)
+CPID detected: 0x8940
+SoC: A5 8940 (iPhone 4S / iPad 2)
+1. heap feng-shui
+...
+Done! unplug the device - board will reset for the next one
+```
+
+5. Unplug the device 鈥?it is now in **pwned DFU** (`PWND:[CHECKM8]` in the
+   device ID when connected to a PC). The board resets itself for the next one.
+
+If the device stops answering:
+
+```
+FAILED: heap feng-shui - device STALL (setup=0xD data=0x5) after N requests
+FAILED - unplug the device, reset it to clean DFU, then try again
+```
+
+Unplug it, put it into a clean DFU again, and retry.
+
+## Credits / license
+
+- Original checkm8: axi0mX
+- A5 port: a1exdandy & nyan_satan (`LICENSE`, MIT)
+- "More stable" fork: [LukeZGD/checkm8-a5](https://github.com/LukeZGD/checkm8-a5)
+- All-in-one, auto-detect, fail-stop, auto-reset: **PaperMo (Github@PaperM0)**
+
+MIT License 鈥?see `LICENSE`.
