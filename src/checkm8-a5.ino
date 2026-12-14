@@ -22,7 +22,7 @@
 // device. It only arms for a new run after it has seen the bus empty at least
 // once, so the device that is still plugged in (now pwned) is not exploited
 // again by mistake.
-bool armed = false;
+bool armed = true;
 bool wait_reset = false;
 
 // 13 is onboard LED, feel free to set this to another value if needed
