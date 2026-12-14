@@ -113,6 +113,10 @@ uint8_t send_out(uint8_t * io_buf, uint8_t pktsize)
 }
 
 void setup() {
+  /* A watchdog reset leaves the WDT running; the Uno bootloader does not turn
+     it off, so the sketch would reset every 15 ms forever. */
+  wdt_disable();
+  MCUSR = 0;
   Serial.begin(115200);
   Serial.println("checkm8 started");
   Serial.println("A5 all-in-one 8940/8942/8945 auto-detect, auto-reset, fail-stop");
@@ -147,7 +151,7 @@ void loop() {
       Serial.println("Device removed - resetting board");
       Serial.flush();
       delay(200);
-      wdt_enable(WDTO_15MS);
+      wdt_enable(WDTO_250MS);
       while(1) { } /* watchdog resets the board */
     }
   }
