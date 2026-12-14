@@ -1,5 +1,8 @@
 # checkm8-a5 all-in-one (Arduino Uno + USB Host Shield)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform: Arduino Uno](https://img.shields.io/badge/platform-Arduino%20Uno-00979D)](https://www.arduino.cc/)
+
 **One firmware for all three A5 SoCs.** It reads the target's CPID from the
 DFU serial string, picks the matching payload/padding, and pwns the device into
 pwned DFU. Also: auto reset after a run, fail-stop when the device stops
@@ -10,6 +13,8 @@ Modified from [LukeZGD/checkm8-a5](https://github.com/LukeZGD/checkm8-a5)
 a1exdandy & nyan_satan.
 
 **By PaperMo (Github@PaperM0), 2026.**
+
+**Release:** v1.0.0 - 2026-12-15. See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -22,6 +27,7 @@ a1exdandy & nyan_satan.
 | `firmware/checkm8-a5-all-A5-uno.hex` | prebuilt Arduino Uno image |
 | `patches/usb_host_library.patch` | patch that must be applied to USB Host Shield Library 2.0 |
 | `platformio.ini` | PlatformIO build configuration (env `uno`) |
+| `CHANGELOG.md` | release notes |
 | `LICENSE` | MIT licence, original copyright (a1exdandy & nyan_satan) |
 | `UPSTREAM-README.md` | copy of the upstream LukeZGD/checkm8-a5 README |
 
@@ -46,7 +52,7 @@ per SoC**.
 |---|---|
 | `0x8940` | verified (iPhone 4S) |
 | `0x8945` | verified (iPad 3) |
-| `0x8942` | not yet verified with the all-in-one build |
+| `0x8942` | verified (Apple TV 3,1 / iPad 2 Rev A / iPad mini 1 / iPod touch 5) |
 
 ## What this adds over upstream
 
