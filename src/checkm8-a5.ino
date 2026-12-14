@@ -77,13 +77,13 @@ bool select_profile(uint16_t cpid)
   {
     case 0x8940:
       a5_payload = payload_8940; a5_payload_len = sizeof(payload_8940);
-      a5_padding = padding_8940; Serial.println("SoC: A5 8940 (iPhone 4S / iPad 2)"); return true;
+      a5_padding = padding_8940; Serial.println("SoC: A5 8940 (iPhone 4S / iPad 2: iPad2,1 Wi-Fi, iPad2,2 GSM, iPad2,3 CDMA)"); return true;
     case 0x8942:
       a5_payload = payload_8942; a5_payload_len = sizeof(payload_8942);
-      a5_padding = padding_8942; Serial.println("SoC: A5 8942 (ATV 3,1 / iPad mini / iPod touch 5)"); return true;
+      a5_padding = padding_8942; Serial.println("SoC: A5 8942 (iPad 2 Rev A: iPad2,4 / iPad mini 1: iPad2,5-7 / iPod touch 5: iPod5,1 / Apple TV 3,1)"); return true;
     case 0x8945:
       a5_payload = payload_8945; a5_payload_len = sizeof(payload_8945);
-      a5_padding = padding_8945; Serial.println("SoC: A5 8945 (iPad 3)"); return true;
+      a5_padding = padding_8945; Serial.println("SoC: A5 8945 (iPad 3: iPad3,1 Wi-Fi, iPad3,2 GSM, iPad3,3 CDMA)"); return true;
     default:
       return false;
   }
