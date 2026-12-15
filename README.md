@@ -97,6 +97,9 @@ powered from its USB port, and 500 mA with a separate supply on the power jack.
 A target device that draws charging current can brown out the shield. Power the
 Uno from a 7-12 V adapter or a charger (DC jack / VIN) when this happens.
 
+**macOS note:** in our testing the shield did not detect any USB device at all
+when the Uno was connected to a Mac. Use a Windows host for now.
+
 ## Build
 
 PlatformIO (AVR core) is used. Put the patched library in `lib/USB_Host_Shield_2.0`
