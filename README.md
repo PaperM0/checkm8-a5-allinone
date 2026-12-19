@@ -55,11 +55,14 @@ per SoC**.
 
 ### Verified status
 
-| SoC | All-in-one firmware |
-|---|---|
-| `0x8940` | verified (iPhone 4S) |
-| `0x8945` | verified (iPad 3) |
-| `0x8942` | verified (Apple TV 3,1 / iPad 2 Rev A / iPad mini 1 / iPod touch 5) |
+| SoC | Arduino all-in-one | RP2040 / Pico all-in-one |
+|---|---|---|
+| `0x8940` | verified (iPhone 4S) | verified (iPhone 4S) |
+| `0x8945` | verified (iPad 3) | verified (iPad 3) |
+| `0x8942` | **not yet verified** | **not yet verified** |
+
+`0x8942` verification is pending (planned with iPad mini 1 / iPod touch 5).
+Until it is tested, treat the `0x8942` path as unverified.
 
 ## RP2040 / Pico version
 

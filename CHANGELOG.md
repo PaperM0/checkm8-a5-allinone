@@ -35,8 +35,9 @@ First public release of checkm8-a5 all-in-one.
   device is still attached will not re-run the exploit on it.
 - **Lower RAM usage**: serial strings moved to flash with `F()`
   (364 bytes RAM, 10888 bytes flash).
-- **Verified**: iPhone 4S (`0x8940`), iPad 3 (`0x8945`),
-  Apple TV 3,1 (`0x8942`).
+- **Verified**: iPhone 4S (`0x8940`), iPad 3 (`0x8945`).
+  `0x8942` (iPad mini 1 / iPod touch 5 / Apple TV 3,1) not yet verified at
+  release time.
 
 ### Known limitations
 
