@@ -10,6 +10,9 @@
   Verified on iPhone 4S (8940) and iPad 3 (8945); 8942 not tested yet.
 - `pico/README.md`, `pico/merge/` (merge script and wrapper assembly),
   `pico/upstream/` (official per-SoC UF2s), pinout diagrams.
+- `NOTICE` (third-party attribution; picom8 binaries are not MIT), legal
+  disclaimer and FAQ in README, `pico/upstream/README.md` (provenance and
+  SHA-256 of the official images), `scripts/fetch-usb-host-shield.sh`.
 
 ## v1.0.0 - 2026-12-15
 

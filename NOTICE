@@ -1,0 +1,56 @@
+checkm8-a5 all-in-one
+Copyright (c) 2026 PaperMo (Github@PaperM0)
+
+Third-party components and attribution
+======================================
+
+1. checkm8-a5 (A5/A5X checkm8 port, Arduino + MAX3421E USB Host Shield)
+   Copyright (c) 2020 a1exdandy & nyan_satan
+   License: MIT (see LICENSE)
+   Upstream: https://github.com/Elcomsoft/checkm8-a5
+   Fork used as the base: https://github.com/LukeZGD/checkm8-a5
+
+   The firmware in src/ and the prebuilt hex in firmware/ are modified from
+   this project (all-in-one auto-detect, fail-stop, auto-reset, wait-for-DFU).
+   These modifications are also released under the MIT License.
+
+2. checkm8 bootrom exploit
+   Original research and implementation: axi0mX
+   https://github.com/axi0mX/ipwndfu
+
+3. USB Host Shield Library 2.0 (MAX3421E)
+   Oleg Mazurov / felis
+   https://github.com/felis/USB_Host_Shield_2.0
+
+   The library is not vendored in this repository. The patch in
+   patches/usb_host_library.patch is applied to a specific commit of that
+   library. The library keeps its own license.
+
+4. picom8 (RP2040 / Raspberry Pi Pico checkm8-a5 firmware)
+   Copyright Elcomsoft.
+   These are CLOSED-SOURCE prebuilt binaries, NOT covered by the MIT License
+   of this repository.
+
+   Files affected:
+     pico/picom8-allinone-v1.1.uf2   (merged from the upstream images; see
+                                      pico/README.md and pico/merge/)
+     pico/upstream/8940.uf2
+     pico/upstream/8942.uf2
+     pico/upstream/8945.uf2
+
+   The images in pico/upstream/ are redistributed unmodified from the
+   publicly distributed checkm8-pico.zip in
+   https://github.com/LukeZGD/Legacy-iOS-Kit-Keys
+
+   The merge script (pico/merge/) and documentation under pico/ are original
+   work and released under the MIT License (see LICENSE). They operate on the
+   upstream images and do not include picom8 source code.
+
+   If you are a rights holder and want these images removed, open an issue or
+   contact the repository owner.
+
+Note
+====
+This project is not affiliated with Apple, Elcomsoft or Raspberry Pi Ltd.
+It is provided for security research and for recovering/testing devices you
+own. Use it only on devices you are authorized to work on.

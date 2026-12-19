@@ -15,7 +15,8 @@ a1exdandy & nyan_satan.
 
 **By PaperMo (Github@PaperM0), 2026.**
 
-**Release:** v1.0.0 - 2026-12-15. See [CHANGELOG.md](CHANGELOG.md).
+**Releases:** [v1.0.0](https://github.com/PaperM0/checkm8-a5-allinone/releases/tag/v1.0.0)
+(Uno hex) — see [CHANGELOG.md](CHANGELOG.md).
 
 **RP2040 / Pico version:** [`pico/`](pico/README.md) — one UF2 for all three SoCs
 based on picom8 (`picom8-allinone-v1.1.uf2`, verified on 8940 and 8945;
@@ -140,6 +141,12 @@ git checkout cd87628af4a693eeafe1bf04486cf86ba01d29b8
 git apply ../patches/usb_host_library.patch
 ```
 
+Or, from the repository root (does the same into `lib/`):
+
+```sh
+sh scripts/fetch-usb-host-shield.sh
+```
+
 Then:
 
 ```sh
@@ -187,6 +194,33 @@ waiting for DFU (vid=0x5AC pid=0x1281)...
 
 Put it into DFU (for Apple TV 3: enter DFU with the shield already attached:
 disconnect power, hold Menu+Play, apply power, keep holding for ~7 s).
+
+## FAQ
+
+- **Do I need to know the CPID before flashing?** No — for the Uno all-in-one
+  and `pico/picom8-allinone-v1.1.uf2`, the firmware reads `CPID:...` from the
+  DFU serial string and selects the SoC automatically. Only the upstream
+  single-SoC Pico images (`pico/upstream/894x.uf2`) are per-SoC.
+- **Shield/Uno is not detected on macOS.** Known issue in our testing; use a
+  Windows host (or Linux) for now.
+- **Does checkm8-a5 work on Pico 2 / Pico 2 W (RP2350)?** No.
+- **What does `FAILED: ...` mean?** The device stopped answering (STALL) or made
+  no progress. Unplug it, put it into clean DFU, and retry. See "Usage".
+- **Why is the Pico firmware closed source?** picom8 is Elcomsoft's closed
+  build. This repository ships the merged image plus the scripts that build it
+  from the official images; see [NOTICE](NOTICE).
+- **Are other A5 devices supported?** Apple TV 3,2 (`S5L8947`) is not supported.
+
+## Legal / disclaimer
+
+This is a security research and device-recovery project, provided **as is**
+without warranty. Use it only on devices you own or are authorized to test.
+Not affiliated with Apple, Elcomsoft or Raspberry Pi Ltd. checkm8 is a bootrom
+vulnerability by axi0mX; the A5 port is by a1exdandy & nyan_satan.
+
+Third-party components and license details are in [NOTICE](NOTICE). The
+closed-source picom8 images under [`pico/`](pico/README.md) are not covered by
+the MIT license.
 
 ## Credits / license
 

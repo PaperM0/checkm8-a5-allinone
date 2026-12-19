@@ -125,3 +125,13 @@ scripts here are the full source of this merge.
 - picom8: Elcomsoft (prebuilt UF2s via LukeZGD/Legacy-iOS-Kit-Keys)
 - checkm8-a5 port: a1exdandy & nyan_satan; LukeZGD fork (MIT)
 - all-in-one merge: PaperMo (Github@PaperM0)
+
+## License
+
+The merge scripts, wrapper source and documentation in this directory are
+released under the repository's MIT license (see `../LICENSE`).
+
+The picom8 firmware images themselves — `picom8-allinone-v1.1.uf2` and the
+files under `upstream/` — are closed-source Elcomsoft binaries and are **not**
+covered by the MIT license. The upstream images are redistributed unmodified
+from `checkm8-pico.zip` (LukeZGD/Legacy-iOS-Kit-Keys). See `../NOTICE`.
