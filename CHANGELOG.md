@@ -7,7 +7,7 @@
   the CPID detection branches; the merge combines the per-SoC config/record
   blocks and adds two wrappers that patch the four SoC-specific words in the
   shared payload copy. Official UF2s and the merge source are in `pico/`.
-  Verified on iPhone 4S (8940) and iPad 3 (8945); 8942 not tested yet.
+  Verified on iPhone 4S (8940), iPad 3 (8945) and Apple TV 3,1 (8942).
 - `pico/README.md`, `pico/merge/` (merge script and wrapper assembly),
   `pico/upstream/` (official per-SoC UF2s), pinout diagrams.
 - `NOTICE` (third-party attribution; picom8 binaries are not MIT), legal

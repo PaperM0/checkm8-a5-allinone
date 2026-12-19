@@ -19,8 +19,7 @@ a1exdandy & nyan_satan.
 (Uno hex) — see [CHANGELOG.md](CHANGELOG.md).
 
 **RP2040 / Pico version:** [`pico/`](pico/README.md) — one UF2 for all three SoCs
-based on picom8 (`picom8-allinone-v1.1.uf2`, verified on 8940 and 8945;
-8942 not yet tested).
+based on picom8 (`picom8-allinone-v1.1.uf2`, verified on 8940, 8945 and 8942).
 
 ---
 
@@ -59,18 +58,19 @@ per SoC**.
 |---|---|---|
 | `0x8940` | verified (iPhone 4S) | verified (iPhone 4S) |
 | `0x8945` | verified (iPad 3) | verified (iPad 3) |
-| `0x8942` | **not yet verified** | **not yet verified** |
+| `0x8942` | **not yet verified** | verified (Apple TV 3,1) |
 
-`0x8942` verification is pending (planned with iPad mini 1 / iPod touch 5).
-Until it is tested, treat the `0x8942` path as unverified.
+`0x8942` on the RP2040/Pico all-in-one is verified on an Apple TV 3,1 (A1427).
+The Arduino all-in-one `0x8942` path is still pending (planned: iPad mini 1 /
+iPod touch 5).
 
 ## RP2040 / Pico version
 
 [`pico/`](pico/README.md) holds the RP2040 all-in-one: `picom8-allinone-v1.1.uf2`
 is a merged picom8 image with the same three-SoC auto-detect. It is built by
 splicing the per-SoC data of the three official UF2s and adding two tiny patch
-wrappers (`pico/merge/`). Verified on 8940 (iPhone 4S) and 8945 (iPad 3);
-8942 (iPad 2,4 / iPad mini 1 / iPod touch 5 / Apple TV 3,1) not tested yet.
+wrappers (`pico/merge/`). Verified on 8940 (iPhone 4S), 8945 (iPad 3) and
+8942 (Apple TV 3,1).
 
 ## What this adds over upstream
 

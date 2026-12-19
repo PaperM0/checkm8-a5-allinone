@@ -26,10 +26,10 @@ detection branches; this image merges the per-SoC data into one firmware.
 |---|---|---|---|
 | `0x8940` | iPhone 4S | all-in-one v1 / v1.1 | `PWND:[checkm8]` |
 | `0x8945` | iPad 3 | all-in-one v1 / v1.1 | `PWND:[checkm8]` |
-| `0x8942` | iPad 2,4 / iPad mini 1 / iPod touch 5 / Apple TV 3,1 | - | not tested yet |
+| `0x8942` | Apple TV 3,1 | all-in-one v1 / v1.1 | `PWND:[checkm8]` (multiple runs) |
 
-The `0x8940` and `0x8945` tests were done on a USB-C RP2040 Pico-compatible
-board. The image itself is unchanged by the test setup.
+The `0x8940`, `0x8945` and `0x8942` tests were done on a USB-C RP2040
+Pico-compatible board. The image itself is unchanged by the test setup.
 
 ## Hardware
 
