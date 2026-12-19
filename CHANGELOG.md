@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.1.0 (unreleased) - 2026-12-19
+
+- **RP2040 / Pico all-in-one**: `pico/picom8-allinone-v1.1.uf2`, one UF2 for
+  S5L8940 / 8942 / 8945, based on picom8 (Elcomsoft). picom8 already contains
+  the CPID detection branches; the merge combines the per-SoC config/record
+  blocks and adds two wrappers that patch the four SoC-specific words in the
+  shared payload copy. Official UF2s and the merge source are in `pico/`.
+  Verified on iPhone 4S (8940) and iPad 3 (8945); 8942 not tested yet.
+- `pico/README.md`, `pico/merge/` (merge script and wrapper assembly),
+  `pico/upstream/` (official per-SoC UF2s), pinout diagrams.
+
 ## v1.0.0 - 2026-12-15
 
 First public release of checkm8-a5 all-in-one.

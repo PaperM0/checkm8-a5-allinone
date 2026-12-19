@@ -1,7 +1,8 @@
-# checkm8-a5 all-in-one (Arduino Uno + USB Host Shield)
+# checkm8-a5 all-in-one (Arduino Uno + USB Host Shield / RP2040 Pico)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform: Arduino Uno](https://img.shields.io/badge/platform-Arduino%20Uno-00979D)](https://www.arduino.cc/)
+[![Platform: RP2040](https://img.shields.io/badge/platform-RP2040%20(Pico)-C51A4A)](pico/)
 
 **One firmware for all three A5 SoCs.** It reads the target's CPID from the
 DFU serial string, picks the matching payload/padding, and pwns the device into
@@ -16,6 +17,10 @@ a1exdandy & nyan_satan.
 
 **Release:** v1.0.0 - 2026-12-15. See [CHANGELOG.md](CHANGELOG.md).
 
+**RP2040 / Pico version:** [`pico/`](pico/README.md) — one UF2 for all three SoCs
+based on picom8 (`picom8-allinone-v1.1.uf2`, verified on 8940 and 8945;
+8942 not yet tested).
+
 ---
 
 ## Repository contents
@@ -27,6 +32,7 @@ a1exdandy & nyan_satan.
 | `firmware/checkm8-a5-all-A5-uno.hex` | prebuilt Arduino Uno image |
 | `patches/usb_host_library.patch` | patch that must be applied to USB Host Shield Library 2.0 |
 | `platformio.ini` | PlatformIO build configuration (env `uno`) |
+| `pico/` | RP2040 (Pico) all-in-one: prebuilt UF2, README, merge scripts, official UF2s |
 | `CHANGELOG.md` | release notes |
 | `LICENSE` | MIT licence, original copyright (a1exdandy & nyan_satan) |
 | `UPSTREAM-README.md` | copy of the upstream LukeZGD/checkm8-a5 README |
@@ -53,6 +59,14 @@ per SoC**.
 | `0x8940` | verified (iPhone 4S) |
 | `0x8945` | verified (iPad 3) |
 | `0x8942` | verified (Apple TV 3,1 / iPad 2 Rev A / iPad mini 1 / iPod touch 5) |
+
+## RP2040 / Pico version
+
+[`pico/`](pico/README.md) holds the RP2040 all-in-one: `picom8-allinone-v1.1.uf2`
+is a merged picom8 image with the same three-SoC auto-detect. It is built by
+splicing the per-SoC data of the three official UF2s and adding two tiny patch
+wrappers (`pico/merge/`). Verified on 8940 (iPhone 4S) and 8945 (iPad 3);
+8942 (iPad 2,4 / iPad mini 1 / iPod touch 5 / Apple TV 3,1) not tested yet.
 
 ## What this adds over upstream
 
