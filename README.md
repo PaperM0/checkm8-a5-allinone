@@ -15,7 +15,7 @@ a1exdandy & nyan_satan.
 
 **By PaperMo (Github@PaperM0), 2026.**
 
-**Releases:** [v1.0.0](https://github.com/PaperM0/checkm8-a5-allinone/releases/tag/v1.0.0)
+**Releases:** [v1.1.0](https://github.com/PaperM0/checkm8-a5-allinone/releases/tag/v1.1.0) (RP2040/Pico all-in-one), [v1.0.0](https://github.com/PaperM0/checkm8-a5-allinone/releases/tag/v1.0.0)
 (Uno hex) — see [CHANGELOG.md](CHANGELOG.md).
 
 **RP2040 / Pico version:** [`pico/`](pico/README.md) — one UF2 for all three SoCs

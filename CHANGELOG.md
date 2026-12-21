@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1.0 (unreleased) - 2026-12-19
+## v1.1.0 - 2026-12-21
 
 - **RP2040 / Pico all-in-one**: `pico/picom8-allinone-v1.1.uf2`, one UF2 for
   S5L8940 / 8942 / 8945, based on picom8 (Elcomsoft). picom8 already contains
